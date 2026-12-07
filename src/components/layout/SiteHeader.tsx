@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Menu, Search, Scale, Video, BookOpen, X, ShieldCheck } from "lucide-react";
 import { LanguageSwitcher } from "./LanguageSwitcher";
@@ -55,53 +56,64 @@ export function SiteHeader({ locale }: { locale: Locale }) {
       </div>
 
       {/* Main masthead */}
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-3 py-3 sm:px-6">
-        <div className="flex items-center gap-3 min-w-0">
-          <button
-            type="button"
-            onClick={() => setMobileOpen((v) => !v)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-slate-200 text-slate-700 hover:bg-slate-100 lg:hidden cursor-pointer"
-            aria-label="Toggle navigation menu"
-          >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
+      <div className="bg-gradient-to-r from-black via-[#061021] to-black text-white">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2 sm:gap-4 sm:px-6 sm:py-2.5">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <button
+              type="button"
+              onClick={() => setMobileOpen((v) => !v)}
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-white/20 text-white hover:bg-white/10 lg:hidden cursor-pointer sm:h-10 sm:w-10"
+              aria-label="Toggle navigation menu"
+            >
+              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
 
-          <Link href="/" className="flex items-center gap-2.5 min-w-0">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#b91c1c] text-white font-black text-lg tracking-tighter shadow-xs">
-              T1
-            </div>
-            <div className="min-w-0">
-              <div className="flex items-baseline gap-1.5">
-                <span className="text-xl font-black tracking-tight text-[#0f2544] sm:text-2xl">
-                  TRUE<span className="text-[#b91c1c]">1</span>NEWS
-                </span>
+            <Link
+              href="/"
+              className="flex items-center gap-3 min-w-0 shrink-0"
+              aria-label="TRUE1NEWS Home"
+            >
+              <div className="relative h-9 w-[142px] shrink-0 sm:h-12 sm:w-[214px] md:h-14 md:w-[248px]">
+                <Image
+                  src="/images/true1news-logo.jpg"
+                  alt="TRUE1NEWS — Truth. Trust. Transforming."
+                  fill
+                  priority
+                  sizes="(max-width: 640px) 142px, (max-width: 768px) 214px, 248px"
+                  className="object-contain object-left"
+                />
               </div>
-              <p className="truncate text-[11px] font-medium text-slate-600">
-                {locale === "te" ? t.tagline : t.secondaryTagline}
-              </p>
-            </div>
-          </Link>
-        </div>
-
-        {/* Desktop search */}
-        <form
-          onSubmit={handleSearch}
-          className="hidden max-w-md flex-1 items-center gap-2 md:flex"
-        >
-          <div className="relative flex-1">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={t.searchPlaceholder}
-              className="h-9 w-full rounded-full border border-slate-300 bg-slate-50 pl-9 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0f2544] focus:bg-white focus:outline-none"
-            />
+              <div className="hidden border-l border-white/15 pl-3 xl:block">
+                <p className="text-xs font-bold text-amber-300 te-prose">
+                  {t.tagline}
+                </p>
+                <p className="text-[11px] text-slate-300">
+                  {t.secondaryTagline}
+                </p>
+              </div>
+            </Link>
           </div>
-        </form>
 
-        <div className="flex items-center gap-2 shrink-0">
-          <LanguageSwitcher locale={locale} />
+          {/* Desktop search */}
+          <form
+            onSubmit={handleSearch}
+            className="hidden max-w-md flex-1 items-center gap-2 md:flex"
+          >
+            <div className="relative flex-1">
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={t.searchPlaceholder}
+                className="h-9 w-full rounded-full border border-white/15 bg-white/95 pl-9 pr-4 text-sm text-slate-900 placeholder:text-slate-500 focus:border-amber-400 focus:bg-white focus:outline-none"
+              />
+            </div>
+          </form>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <LanguageSwitcher locale={locale} />
+          </div>
         </div>
       </div>
 

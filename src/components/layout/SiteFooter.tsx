@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { getText } from "@/lib/i18n/dictionaries";
 import { NEWS_CATEGORIES_SEED, type Locale } from "@/types";
 
@@ -52,9 +53,18 @@ export function SiteFooter({ locale }: { locale: Locale }) {
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
           <div className="space-y-3">
-            <div className="text-2xl font-black tracking-tight text-white">
-              TRUE<span className="text-red-400">1</span>NEWS
-            </div>
+            <Link
+              href="/"
+              className="inline-block overflow-hidden rounded-xl border border-amber-400/25 bg-black p-2 shadow-sm"
+            >
+              <Image
+                src="/images/true1news-logo.jpg"
+                alt="TRUE1NEWS"
+                width={200}
+                height={112}
+                className="h-auto w-[180px] object-contain"
+              />
+            </Link>
             <p className="text-sm font-semibold text-amber-300">
               {t.tagline} — {t.secondaryTagline}
             </p>

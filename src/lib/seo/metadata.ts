@@ -20,7 +20,8 @@ export function buildPageMetadata(params: {
 }): Metadata {
   const baseUrl = getAppUrl();
   const canonical = `${baseUrl}${params.path.startsWith("/") ? params.path : `/${params.path}`}`;
-  const ogImages = params.image ? [{ url: params.image }] : undefined;
+  const defaultLogoUrl = `${baseUrl}/images/true1news-logo.jpg`;
+  const ogImages = [{ url: params.image || defaultLogoUrl }];
 
   return {
     title: params.path === "/" ? { absolute: params.title } : params.title,
@@ -44,10 +45,10 @@ export function buildPageMetadata(params: {
         : {}),
     },
     twitter: {
-      card: params.image ? "summary_large_image" : "summary",
+      card: "summary_large_image",
       title: params.title,
       description: params.description,
-      images: params.image ? [params.image] : undefined,
+      images: [params.image || defaultLogoUrl],
     },
   };
 }
@@ -60,6 +61,7 @@ export function buildOrganizationJsonLd() {
     name: "TRUE1NEWS",
     alternateName: "నిజం కోసం, న్యాయం కోసం",
     url: baseUrl,
+    logo: `${baseUrl}/images/true1news-logo.jpg`,
     slogan: "News. Truth. Justice.",
     publishingPrinciples: `${baseUrl}/editorial-policy`,
     correctionsPolicy: `${baseUrl}/corrections-policy`,

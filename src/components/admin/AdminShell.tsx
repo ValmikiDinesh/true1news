@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import {
   BookOpen,
@@ -89,10 +90,16 @@ export function AdminShell({
 
   const SidebarContent = (
     <div className="flex h-full flex-col bg-[#0f2544] text-slate-200">
-      <div className="flex items-center justify-between border-b border-white/10 px-4 py-4">
-        <Link href="/admin" className="text-lg font-black tracking-tight text-white">
-          TRUE<span className="text-red-400">1</span>NEWS{" "}
-          <span className="block text-[10px] font-semibold uppercase tracking-widest text-amber-300">
+      <div className="flex items-center justify-between border-b border-white/10 bg-black/80 px-4 py-3.5">
+        <Link href="/admin" className="block">
+          <Image
+            src="/images/true1news-logo.jpg"
+            alt="TRUE1NEWS Admin"
+            width={160}
+            height={90}
+            className="h-auto w-[148px] object-contain"
+          />
+          <span className="mt-1 block text-[10px] font-semibold uppercase tracking-widest text-amber-300">
             Admin Console
           </span>
         </Link>

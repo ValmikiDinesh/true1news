@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -60,8 +60,15 @@ export default function AdminSetupPage() {
     <div className="flex min-h-screen items-center justify-center bg-slate-100 p-4">
       <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
         <div className="mb-5 text-center">
-          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-amber-600 text-white">
-            <ShieldCheck className="h-6 w-6" />
+          <div className="mx-auto mb-3 inline-block overflow-hidden rounded-xl border border-amber-400/30 bg-black p-2 shadow-sm">
+            <Image
+              src="/images/true1news-logo.jpg"
+              alt="TRUE1NEWS"
+              width={200}
+              height={112}
+              className="h-auto w-[180px] object-contain"
+              priority
+            />
           </div>
           <h1 className="text-xl font-black text-[#0f2544]">
             Initial Super Admin Setup
