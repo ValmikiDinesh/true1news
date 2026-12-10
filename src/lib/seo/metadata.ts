@@ -20,7 +20,7 @@ export function buildPageMetadata(params: {
 }): Metadata {
   const baseUrl = getAppUrl();
   const canonical = `${baseUrl}${params.path.startsWith("/") ? params.path : `/${params.path}`}`;
-  const defaultLogoUrl = `${baseUrl}/images/true1news-logo.jpg`;
+  const defaultLogoUrl = `${baseUrl}/images/true1news-logo.png`;
   const ogImages = [{ url: params.image || defaultLogoUrl }];
 
   return {
@@ -61,7 +61,7 @@ export function buildOrganizationJsonLd() {
     name: "TRUE1NEWS",
     alternateName: "నిజం కోసం, న్యాయం కోసం",
     url: baseUrl,
-    logo: `${baseUrl}/images/true1news-logo.jpg`,
+    logo: `${baseUrl}/images/true1news-logo.png`,
     slogan: "News. Truth. Justice.",
     publishingPrinciples: `${baseUrl}/editorial-policy`,
     correctionsPolicy: `${baseUrl}/corrections-policy`,

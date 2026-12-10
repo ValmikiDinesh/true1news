@@ -14,6 +14,8 @@ export interface ILegalArticle extends Document {
     altEn?: string;
     publicId?: string;
   };
+  youtubeUrl?: string;
+  youtubeVideoId?: string;
   author?: Types.ObjectId | null;
   authorName?: { te: string; en: string };
   reviewer?: Types.ObjectId | null;
@@ -47,6 +49,8 @@ const LegalArticleSchema = new Schema<ILegalArticle>(
       altEn: { type: String, default: "" },
       publicId: { type: String, default: "" },
     },
+    youtubeUrl: { type: String, default: "" },
+    youtubeVideoId: { type: String, default: "" },
     author: { type: Schema.Types.ObjectId, ref: "Author", default: null },
     authorName: { type: LocalizedTextSchema, default: () => ({ te: "", en: "" }) },
     reviewer: { type: Schema.Types.ObjectId, ref: "User", default: null },

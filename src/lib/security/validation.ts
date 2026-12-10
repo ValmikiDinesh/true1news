@@ -161,6 +161,7 @@ export const legalArticleInputSchema = z.object({
       publicId: z.string().trim().default(""),
     })
     .optional(),
+  youtubeUrl: z.string().trim().optional(),
   authorName: localizedOptionalSchema.optional(),
   reviewerName: localizedOptionalSchema.optional(),
   sourceCitations: z.array(z.string().trim()).optional(),

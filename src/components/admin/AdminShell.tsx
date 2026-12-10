@@ -90,16 +90,18 @@ export function AdminShell({
 
   const SidebarContent = (
     <div className="flex h-full flex-col bg-[#0f2544] text-slate-200">
-      <div className="flex items-center justify-between border-b border-white/10 bg-black/80 px-4 py-3.5">
+      <div className="flex items-center justify-between border-b border-white/10 px-4 py-3.5">
         <Link href="/admin" className="block">
-          <Image
-            src="/images/true1news-logo.jpg"
-            alt="TRUE1NEWS Admin"
-            width={160}
-            height={90}
-            className="h-auto w-[148px] object-contain"
-          />
-          <span className="mt-1 block text-[10px] font-semibold uppercase tracking-widest text-amber-300">
+          <div className="inline-block rounded-lg bg-white p-1.5">
+            <Image
+              src="/images/true1news-logo.png"
+              alt="TRUE1NEWS Admin"
+              width={160}
+              height={86}
+              className="h-auto w-[142px] object-contain"
+            />
+          </div>
+          <span className="mt-1.5 block text-[10px] font-semibold uppercase tracking-widest text-amber-300">
             Admin Console
           </span>
         </Link>

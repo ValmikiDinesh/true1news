@@ -8,7 +8,7 @@ import { ArticleRevision } from "@/models/ArticleRevision";
 import { ApprovalHistory } from "@/models/ApprovalHistory";
 import { ContentReview } from "@/models/ContentReview";
 import { newsArticleInputSchema } from "@/lib/security/validation";
-import { sanitizePlainText, sanitizeRichText, isSafeHttpUrl } from "@/lib/security/sanitize";
+import { sanitizePlainText, sanitizeRichText, isSafeMediaUrl } from "@/lib/security/sanitize";
 import { parseYouTubeUrl } from "@/lib/integrations/youtube";
 import { recordAuditLog } from "@/lib/security/audit";
 import { verifySameOrigin } from "@/lib/security/csrf";
@@ -126,9 +126,9 @@ export async function PATCH(
       };
     }
     if (input.featuredImage) {
-      if (input.featuredImage.url && !isSafeHttpUrl(input.featuredImage.url)) {
+      if (input.featuredImage.url && !isSafeMediaUrl(input.featuredImage.url)) {
         return NextResponse.json(
-          { error: "Image URL must use http or https" },
+          { error: "Image URL must be an uploaded asset or valid http/https URL" },
           { status: 400 }
         );
       }

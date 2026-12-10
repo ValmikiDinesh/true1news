@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input, Select, Textarea } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { ArticleMediaSection } from "@/components/admin/ArticleMediaSection";
 import { LEGAL_AWARENESS_TOPICS, type WorkflowStatus } from "@/types";
 
 interface LegalRow {
@@ -15,6 +16,8 @@ interface LegalRow {
   title: { te: string; en: string };
   summary: { te: string; en: string };
   content: { te: string; en: string };
+  featuredImage?: { url?: string };
+  youtubeUrl?: string;
   sourceCitations?: string[];
   applicableLaws?: string[];
   status: WorkflowStatus;
@@ -35,6 +38,8 @@ export default function AdminLegalPage() {
   const [sourcesText, setSourcesText] = useState("");
   const [reviewerTe, setReviewerTe] = useState("");
   const [reviewerEn, setReviewerEn] = useState("");
+  const [imageUrl, setImageUrl] = useState("");
+  const [youtubeUrl, setYoutubeUrl] = useState("");
   const [status, setStatus] = useState<WorkflowStatus>("draft");
   const [error, setError] = useState("");
 
@@ -69,6 +74,8 @@ export default function AdminLegalPage() {
     setSourcesText("");
     setReviewerTe("");
     setReviewerEn("");
+    setImageUrl("");
+    setYoutubeUrl("");
     setStatus("draft");
     setError("");
   }
@@ -91,6 +98,8 @@ export default function AdminLegalPage() {
         .map((x) => x.trim())
         .filter(Boolean),
       reviewerName: { te: reviewerTe, en: reviewerEn },
+      featuredImage: { url: imageUrl.trim() },
+      youtubeUrl: youtubeUrl.trim(),
       status,
     };
 
@@ -225,6 +234,13 @@ export default function AdminLegalPage() {
                 />
               </div>
 
+              <ArticleMediaSection
+                imageUrl={imageUrl}
+                onImageUrlChange={setImageUrl}
+                youtubeUrl={youtubeUrl}
+                onYoutubeUrlChange={setYoutubeUrl}
+              />
+
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 <Textarea
                   value={lawsText}
@@ -304,6 +320,8 @@ export default function AdminLegalPage() {
                         setContentEn(row.content?.en || "");
                         setLawsText((row.applicableLaws || []).join("\n"));
                         setSourcesText((row.sourceCitations || []).join("\n"));
+                        setImageUrl(row.featuredImage?.url || "");
+                        setYoutubeUrl(row.youtubeUrl || "");
                         setStatus(row.status);
                         setShowForm(true);
                       }}

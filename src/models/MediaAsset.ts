@@ -3,7 +3,7 @@ import mongoose, { Schema, type Document, type Model, type Types } from "mongoos
 export interface IMediaAsset extends Document {
   url: string;
   publicId?: string;
-  provider: "cloudinary" | "external_url";
+  provider: "cloudinary" | "external_url" | "local";
   mimeType: string;
   bytes?: number;
   width?: number;
@@ -21,7 +21,7 @@ const MediaAssetSchema = new Schema<IMediaAsset>(
     publicId: { type: String, default: "" },
     provider: {
       type: String,
-      enum: ["cloudinary", "external_url"],
+      enum: ["cloudinary", "external_url", "local"],
       default: "external_url",
     },
     mimeType: { type: String, default: "image/jpeg" },

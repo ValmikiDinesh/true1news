@@ -6,7 +6,8 @@ import { LegalArticle } from "@/models/LegalArticle";
 import { ContentReview } from "@/models/ContentReview";
 import { ApprovalHistory } from "@/models/ApprovalHistory";
 import { legalArticleInputSchema } from "@/lib/security/validation";
-import { sanitizePlainText, sanitizeRichText } from "@/lib/security/sanitize";
+import { sanitizePlainText, sanitizeRichText, isSafeMediaUrl } from "@/lib/security/sanitize";
+import { parseYouTubeUrl } from "@/lib/integrations/youtube";
 import { recordAuditLog } from "@/lib/security/audit";
 import { verifySameOrigin } from "@/lib/security/csrf";
 
@@ -72,6 +73,28 @@ export async function PATCH(
       te: sanitizeRichText(input.content.te),
       en: sanitizeRichText(input.content.en),
     };
+  }
+  if (input.featuredImage) {
+    if (input.featuredImage.url && !isSafeMediaUrl(input.featuredImage.url)) {
+      return NextResponse.json({ error: "Invalid image URL" }, { status: 400 });
+    }
+    existing.featuredImage = input.featuredImage;
+  }
+  if (input.youtubeUrl !== undefined) {
+    if (input.youtubeUrl.trim() === "") {
+      existing.youtubeUrl = "";
+      existing.youtubeVideoId = "";
+    } else {
+      const yt = parseYouTubeUrl(input.youtubeUrl);
+      if (!yt.valid || !yt.videoId) {
+        return NextResponse.json(
+          { error: yt.error || "Invalid YouTube URL" },
+          { status: 400 }
+        );
+      }
+      existing.youtubeUrl = yt.canonicalUrl || input.youtubeUrl;
+      existing.youtubeVideoId = yt.videoId;
+    }
   }
   if (input.sourceCitations) existing.sourceCitations = input.sourceCitations;
   if (input.applicableLaws) existing.applicableLaws = input.applicableLaws;

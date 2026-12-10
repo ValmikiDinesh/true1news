@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Eye, Plus, Trash2 } from "lucide-react";
+import { Eye, Image as ImageIcon, Plus, Trash2, Video as VideoIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input, Select, Textarea } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { ArticleMediaSection } from "@/components/admin/ArticleMediaSection";
 import { NEWS_CATEGORIES_SEED, type WorkflowStatus } from "@/types";
 
 interface NewsRow {
@@ -376,28 +377,12 @@ export default function AdminNewsPage() {
                   </div>
                 ) : null}
 
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                  <div>
-                    <label className="mb-1 block text-xs font-bold">
-                      Featured Image URL (Cloudinary or HTTPS)
-                    </label>
-                    <Input
-                      value={imageUrl}
-                      onChange={(e) => setImageUrl(e.target.value)}
-                      placeholder="https://res.cloudinary.com/..."
-                    />
-                  </div>
-                  <div>
-                    <label className="mb-1 block text-xs font-bold">
-                      Optional YouTube Video URL
-                    </label>
-                    <Input
-                      value={youtubeUrl}
-                      onChange={(e) => setYoutubeUrl(e.target.value)}
-                      placeholder="https://www.youtube.com/watch?v=..."
-                    />
-                  </div>
-                </div>
+                <ArticleMediaSection
+                  imageUrl={imageUrl}
+                  onImageUrlChange={setImageUrl}
+                  youtubeUrl={youtubeUrl}
+                  onYoutubeUrlChange={setYoutubeUrl}
+                />
 
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                   <div>
@@ -492,6 +477,18 @@ export default function AdminNewsPage() {
                             {row.title.en}
                           </div>
                         ) : null}
+                        <div className="mt-1 flex gap-2 text-[11px] text-slate-500">
+                          {row.featuredImage?.url ? (
+                            <span className="inline-flex items-center gap-1 text-emerald-700">
+                              <ImageIcon className="h-3 w-3" /> Photo
+                            </span>
+                          ) : null}
+                          {row.youtubeUrl ? (
+                            <span className="inline-flex items-center gap-1 text-red-700">
+                              <VideoIcon className="h-3 w-3" /> Video
+                            </span>
+                          ) : null}
+                        </div>
                       </td>
                       <td className="py-3 pr-4 text-xs">{row.categorySlug}</td>
                       <td className="py-3 pr-4">

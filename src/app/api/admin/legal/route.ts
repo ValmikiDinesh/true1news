@@ -6,7 +6,8 @@ import { LegalArticle } from "@/models/LegalArticle";
 import { ContentReview } from "@/models/ContentReview";
 import { ApprovalHistory } from "@/models/ApprovalHistory";
 import { legalArticleInputSchema } from "@/lib/security/validation";
-import { sanitizePlainText, sanitizeRichText, isSafeHttpUrl } from "@/lib/security/sanitize";
+import { sanitizePlainText, sanitizeRichText, isSafeMediaUrl } from "@/lib/security/sanitize";
+import { parseYouTubeUrl } from "@/lib/integrations/youtube";
 import { recordAuditLog } from "@/lib/security/audit";
 import { verifySameOrigin } from "@/lib/security/csrf";
 import { slugify } from "@/lib/utils";
@@ -63,8 +64,22 @@ export async function POST(request: Request) {
       );
     }
 
-    if (input.featuredImage?.url && !isSafeHttpUrl(input.featuredImage.url)) {
+    if (input.featuredImage?.url && !isSafeMediaUrl(input.featuredImage.url)) {
       return NextResponse.json({ error: "Invalid image URL" }, { status: 400 });
+    }
+
+    let youtubeVideoId = "";
+    let youtubeUrl = "";
+    if (input.youtubeUrl && input.youtubeUrl.trim().length > 0) {
+      const yt = parseYouTubeUrl(input.youtubeUrl);
+      if (!yt.valid || !yt.videoId) {
+        return NextResponse.json(
+          { error: yt.error || "Invalid YouTube URL" },
+          { status: 400 }
+        );
+      }
+      youtubeVideoId = yt.videoId;
+      youtubeUrl = yt.canonicalUrl || input.youtubeUrl.trim();
     }
 
     const rawSlug =
@@ -90,6 +105,8 @@ export async function POST(request: Request) {
         en: sanitizeRichText(input.content.en),
       },
       featuredImage: input.featuredImage || { url: "" },
+      youtubeUrl,
+      youtubeVideoId,
       authorName: {
         te: sanitizePlainText(input.authorName?.te || auth.user.name),
         en: sanitizePlainText(input.authorName?.en || auth.user.name),

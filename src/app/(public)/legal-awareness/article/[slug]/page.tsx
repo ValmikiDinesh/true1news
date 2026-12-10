@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { BookMarked, Calendar, ShieldCheck, User as UserIcon } from "lucide-react";
 import { getServerLocale } from "@/lib/i18n/locale";
@@ -49,6 +50,8 @@ export default async function LegalArticleDetailPage({
     title: { te: string; en: string };
     summary?: { te: string; en: string };
     content: { te: string; en: string };
+    featuredImage?: { url?: string; altTe?: string; altEn?: string };
+    youtubeVideoId?: string;
     authorName?: { te: string; en: string };
     reviewerName?: { te: string; en: string };
     sourceCitations?: string[];
@@ -119,6 +122,25 @@ export default async function LegalArticleDetailPage({
             </span>
           ) : null}
         </div>
+
+        {article.featuredImage?.url ? (
+          <div className="relative my-6 aspect-video w-full overflow-hidden rounded-xl bg-slate-100">
+            <Image
+              src={article.featuredImage.url}
+              alt={title}
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 896px"
+              className="object-cover"
+            />
+          </div>
+        ) : null}
+
+        {article.youtubeVideoId ? (
+          <div className="my-6">
+            <YouTubeEmbed videoId={article.youtubeVideoId} title={title} />
+          </div>
+        ) : null}
 
         <div
           className="article-body mt-6 text-base text-slate-800 te-prose"

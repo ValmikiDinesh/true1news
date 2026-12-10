@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { Menu, Search, Scale, Video, BookOpen, X, ShieldCheck } from "lucide-react";
+import { Menu, Search, Scale, Video, BookOpen, X, ShieldCheck, CalendarDays } from "lucide-react";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { getText } from "@/lib/i18n/dictionaries";
 import { NEWS_CATEGORIES_SEED, type Locale } from "@/types";
@@ -15,6 +15,11 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [query, setQuery] = useState("");
 
+  const todayFormatted = new Intl.DateTimeFormat(
+    locale === "te" ? "te-IN" : "en-IN",
+    { weekday: "long", year: "numeric", month: "long", day: "numeric" }
+  ).format(new Date());
+
   function handleSearch(e: React.FormEvent) {
     e.preventDefault();
     const q = query.trim();
@@ -24,20 +29,25 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white shadow-xs">
-      {/* Top utility bar */}
+    <header className="sticky top-0 z-40 bg-white shadow-sm">
+      {/* Top official date & editorial bar */}
       <div className="bg-[#0f2544] text-white">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-3 py-1.5 text-xs sm:px-6">
-          <div className="flex items-center gap-3">
-            <span className="font-medium text-amber-300">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-3 py-1.5 text-[11px] sm:px-6 sm:text-xs">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <span className="hidden items-center gap-1 text-slate-300 md:inline-flex">
+              <CalendarDays className="h-3.5 w-3.5 text-amber-300" />
+              {todayFormatted}
+            </span>
+            <span className="hidden text-slate-500 md:inline">|</span>
+            <span className="font-semibold text-amber-300 truncate">
               {t.tagline}
             </span>
-            <span className="hidden text-slate-300 sm:inline">•</span>
+            <span className="hidden text-slate-400 sm:inline">•</span>
             <span className="hidden text-slate-200 sm:inline">
               {t.secondaryTagline}
             </span>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 shrink-0">
             <Link
               href="/about"
               className="hidden text-slate-200 hover:text-white sm:inline"
@@ -45,8 +55,14 @@ export function SiteHeader({ locale }: { locale: Locale }) {
               {t.aboutUs}
             </Link>
             <Link
+              href="/contact"
+              className="hidden text-slate-200 hover:text-white md:inline"
+            >
+              {t.contactUs}
+            </Link>
+            <Link
               href="/admin"
-              className="inline-flex items-center gap-1 rounded bg-white/10 px-2 py-0.5 text-[11px] font-medium text-white hover:bg-white/20"
+              className="inline-flex items-center gap-1 rounded bg-white/15 px-2 py-0.5 text-[11px] font-semibold text-white hover:bg-white/25"
             >
               <ShieldCheck className="h-3 w-3" />
               {t.adminPortal}
@@ -55,14 +71,14 @@ export function SiteHeader({ locale }: { locale: Locale }) {
         </div>
       </div>
 
-      {/* Main masthead */}
-      <div className="bg-gradient-to-r from-black via-[#061021] to-black text-white">
+      {/* Main clean white editorial masthead with transparent PNG logo */}
+      <div className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2 sm:gap-4 sm:px-6 sm:py-2.5">
-          <div className="flex items-center gap-2.5 min-w-0">
+          <div className="flex items-center gap-2 min-w-0">
             <button
               type="button"
               onClick={() => setMobileOpen((v) => !v)}
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-white/20 text-white hover:bg-white/10 lg:hidden cursor-pointer sm:h-10 sm:w-10"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-slate-300 text-slate-700 hover:bg-slate-100 lg:hidden cursor-pointer sm:h-10 sm:w-10"
               aria-label="Toggle navigation menu"
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -73,22 +89,22 @@ export function SiteHeader({ locale }: { locale: Locale }) {
               className="flex items-center gap-3 min-w-0 shrink-0"
               aria-label="TRUE1NEWS Home"
             >
-              <div className="relative h-9 w-[142px] shrink-0 sm:h-12 sm:w-[214px] md:h-14 md:w-[248px]">
+              <div className="relative h-11 w-[150px] shrink-0 sm:h-14 sm:w-[210px] md:h-16 md:w-[240px]">
                 <Image
-                  src="/images/true1news-logo.jpg"
+                  src="/images/true1news-logo.png"
                   alt="TRUE1NEWS — Truth. Trust. Transforming."
                   fill
                   priority
-                  sizes="(max-width: 640px) 142px, (max-width: 768px) 214px, 248px"
+                  sizes="(max-width: 640px) 150px, (max-width: 768px) 210px, 240px"
                   className="object-contain object-left"
                 />
               </div>
-              <div className="hidden border-l border-white/15 pl-3 xl:block">
-                <p className="text-xs font-bold text-amber-300 te-prose">
+              <div className="hidden border-l border-slate-200 pl-3 xl:block">
+                <p className="text-xs font-extrabold text-[#0f2544] te-prose">
                   {t.tagline}
                 </p>
-                <p className="text-[11px] text-slate-300">
-                  {t.secondaryTagline}
+                <p className="text-[11px] font-semibold text-[#b91c1c]">
+                  {locale === "te" ? "తెలుగు డిజిటల్ న్యూస్ & న్యాయ వేదిక" : "Telugu Digital News & Legal Education"}
                 </p>
               </div>
             </Link>
@@ -106,7 +122,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={t.searchPlaceholder}
-                className="h-9 w-full rounded-full border border-white/15 bg-white/95 pl-9 pr-4 text-sm text-slate-900 placeholder:text-slate-500 focus:border-amber-400 focus:bg-white focus:outline-none"
+                className="h-9 w-full rounded-md border border-slate-300 bg-slate-50 pl-9 pr-4 text-sm text-slate-900 placeholder:text-slate-500 focus:border-[#0f2544] focus:bg-white focus:outline-none"
               />
             </div>
           </form>
@@ -117,54 +133,54 @@ export function SiteHeader({ locale }: { locale: Locale }) {
         </div>
       </div>
 
-      {/* Primary desktop navigation */}
+      {/* Primary desktop newsroom navigation bar */}
       <nav
         aria-label="Primary Navigation"
-        className="hidden border-t border-slate-100 bg-slate-50/90 lg:block"
+        className="hidden border-b-[3px] border-[#b91c1c] bg-[#0f2544] text-white lg:block"
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6">
-          <div className="flex items-center gap-1 overflow-x-auto py-2 text-[13px] font-semibold text-slate-700">
+          <div className="flex items-center gap-0.5 overflow-x-auto py-1.5 text-[13px] font-semibold">
             <Link
               href="/"
-              className="whitespace-nowrap rounded-md px-2.5 py-1.5 text-[#0f2544] hover:bg-slate-200/70"
+              className="whitespace-nowrap rounded px-2.5 py-1.5 bg-[#b91c1c] text-white font-bold"
             >
               {t.home}
             </Link>
-            {NEWS_CATEGORIES_SEED.slice(0, 7).map((cat) => (
+            {NEWS_CATEGORIES_SEED.slice(0, 8).map((cat) => (
               <Link
                 key={cat.slug}
                 href={`/news/${cat.slug}`}
-                className="whitespace-nowrap rounded-md px-2.5 py-1.5 hover:bg-slate-200/70 hover:text-[#0f2544]"
+                className="whitespace-nowrap rounded px-2.5 py-1.5 text-slate-100 hover:bg-white/10 hover:text-white"
               >
                 {locale === "te" ? cat.te : cat.en}
               </Link>
             ))}
             <Link
               href="/news"
-              className="whitespace-nowrap rounded-md px-2.5 py-1.5 text-slate-600 hover:bg-slate-200/70"
+              className="whitespace-nowrap rounded px-2.5 py-1.5 text-amber-300 hover:bg-white/10"
             >
               {t.viewAll}
             </Link>
           </div>
 
-          <div className="flex items-center gap-2 py-1.5 shrink-0">
+          <div className="flex items-center gap-1.5 py-1.5 shrink-0">
             <Link
               href="/videos"
-              className="inline-flex items-center gap-1.5 rounded-md bg-red-50 px-2.5 py-1.5 text-xs font-bold text-[#b91c1c] hover:bg-red-100"
+              className="inline-flex items-center gap-1 rounded bg-[#b91c1c] px-2.5 py-1 text-xs font-bold text-white hover:bg-red-700"
             >
               <Video className="h-3.5 w-3.5" />
               {t.videos}
             </Link>
             <Link
               href="/constitution"
-              className="inline-flex items-center gap-1.5 rounded-md bg-amber-50 px-2.5 py-1.5 text-xs font-bold text-amber-900 hover:bg-amber-100"
+              className="inline-flex items-center gap-1 rounded bg-amber-400 px-2.5 py-1 text-xs font-extrabold text-slate-950 hover:bg-amber-300"
             >
               <BookOpen className="h-3.5 w-3.5" />
               {t.constitution}
             </Link>
             <Link
               href="/legal-awareness"
-              className="inline-flex items-center gap-1.5 rounded-md bg-[#0f2544] px-2.5 py-1.5 text-xs font-bold text-white hover:bg-[#173660]"
+              className="inline-flex items-center gap-1 rounded border border-white/25 bg-white/10 px-2.5 py-1 text-xs font-bold text-white hover:bg-white/20"
             >
               <Scale className="h-3.5 w-3.5" />
               {t.legalAwareness}
@@ -175,7 +191,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
 
       {/* Mobile Navigation Drawer */}
       {mobileOpen ? (
-        <div className="border-t border-slate-200 bg-white px-4 py-4 lg:hidden">
+        <div className="border-b border-slate-200 bg-white px-4 py-4 lg:hidden">
           <form onSubmit={handleSearch} className="mb-4 flex gap-2">
             <input
               type="search"

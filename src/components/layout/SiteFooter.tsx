@@ -55,14 +55,14 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           <div className="space-y-3">
             <Link
               href="/"
-              className="inline-block overflow-hidden rounded-xl border border-amber-400/25 bg-black p-2 shadow-sm"
+              className="inline-block rounded-xl bg-white/95 p-2.5 shadow-sm"
             >
               <Image
-                src="/images/true1news-logo.jpg"
+                src="/images/true1news-logo.png"
                 alt="TRUE1NEWS"
                 width={200}
-                height={112}
-                className="h-auto w-[180px] object-contain"
+                height={107}
+                className="h-auto w-[176px] object-contain"
               />
             </Link>
             <p className="text-sm font-semibold text-amber-300">

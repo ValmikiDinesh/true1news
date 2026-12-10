@@ -60,13 +60,13 @@ export default function AdminSetupPage() {
     <div className="flex min-h-screen items-center justify-center bg-slate-100 p-4">
       <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
         <div className="mb-5 text-center">
-          <div className="mx-auto mb-3 inline-block overflow-hidden rounded-xl border border-amber-400/30 bg-black p-2 shadow-sm">
+          <div className="mx-auto mb-3 inline-block">
             <Image
-              src="/images/true1news-logo.jpg"
+              src="/images/true1news-logo.png"
               alt="TRUE1NEWS"
-              width={200}
+              width={210}
               height={112}
-              className="h-auto w-[180px] object-contain"
+              className="h-auto w-[195px] object-contain"
               priority
             />
           </div>
