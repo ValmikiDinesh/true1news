@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { Menu, Search, Scale, Video, BookOpen, X, ShieldCheck, CalendarDays } from "lucide-react";
+import { Menu, Search, Scale, Video, BookOpen, X, CalendarDays } from "lucide-react";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { getText } from "@/lib/i18n/dictionaries";
 import { NEWS_CATEGORIES_SEED, type Locale } from "@/types";
@@ -59,13 +59,6 @@ export function SiteHeader({ locale }: { locale: Locale }) {
               className="hidden text-slate-200 hover:text-white md:inline"
             >
               {t.contactUs}
-            </Link>
-            <Link
-              href="/admin"
-              className="inline-flex items-center gap-1 rounded bg-white/15 px-2 py-0.5 text-[11px] font-semibold text-white hover:bg-white/25"
-            >
-              <ShieldCheck className="h-3 w-3" />
-              {t.adminPortal}
             </Link>
           </div>
         </div>
