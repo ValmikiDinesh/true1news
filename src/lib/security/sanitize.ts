@@ -59,7 +59,11 @@ export function isSafeHttpUrl(url: string): boolean {
 
 export function isSafeMediaUrl(url: string): boolean {
   if (!url) return false;
-  if (url.startsWith("/uploads/") || url.startsWith("/images/")) {
+  if (
+    url.startsWith("/uploads/") ||
+    url.startsWith("/images/") ||
+    url.startsWith("/api/media/file/")
+  ) {
     return !url.includes("..");
   }
   return isSafeHttpUrl(url);

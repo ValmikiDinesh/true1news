@@ -111,7 +111,7 @@ export async function POST(request: Request) {
     await fs.mkdir(uploadsDir, { recursive: true });
     await fs.writeFile(path.join(uploadsDir, filename), buffer);
 
-    const localUrl = `/uploads/${filename}`;
+    const localUrl = `/api/media/file/${filename}`;
     const asset = await MediaAsset.create({
       url: localUrl,
       provider: "local",
@@ -140,7 +140,11 @@ export async function POST(request: Request) {
       altEn?: string;
     };
     const url = (body.url || "").trim();
-    if (!isSafeHttpUrl(url) && !url.startsWith("/uploads/")) {
+    if (
+      !isSafeHttpUrl(url) &&
+      !url.startsWith("/uploads/") &&
+      !url.startsWith("/api/media/file/")
+    ) {
       return NextResponse.json(
         { error: "Valid HTTP/HTTPS image URL is required" },
         { status: 400 }
@@ -149,7 +153,10 @@ export async function POST(request: Request) {
 
     const asset = await MediaAsset.create({
       url,
-      provider: url.startsWith("/uploads/") ? "local" : "external_url",
+      provider:
+        url.startsWith("/uploads/") || url.startsWith("/api/media/file/")
+          ? "local"
+          : "external_url",
       altTe: sanitizePlainText(body.altTe || ""),
       altEn: sanitizePlainText(body.altEn || ""),
       uploadedBy: auth.user.id,

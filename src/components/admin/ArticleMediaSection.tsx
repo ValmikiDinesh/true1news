@@ -50,6 +50,7 @@ export function ArticleMediaSection({
 }) {
   const [uploading, setUploading] = useState(false);
   const [uploadErr, setUploadErr] = useState("");
+  const [uploadSuccess, setUploadSuccess] = useState(false);
   const [libraryOpen, setLibraryOpen] = useState(false);
   const [libraryItems, setLibraryItems] = useState<MediaRow[]>([]);
 
@@ -60,6 +61,7 @@ export function ArticleMediaSection({
     if (!file) return;
     setUploading(true);
     setUploadErr("");
+    setUploadSuccess(false);
 
     try {
       const form = new FormData();
@@ -70,6 +72,7 @@ export function ArticleMediaSection({
         setUploadErr(data.error || "Image upload failed");
       } else {
         onImageUrlChange(data.item.url);
+        setUploadSuccess(true);
       }
     } catch {
       setUploadErr("Network error while uploading image");
@@ -135,12 +138,20 @@ export function ArticleMediaSection({
 
           <Input
             value={imageUrl}
-            onChange={(e) => onImageUrlChange(e.target.value)}
-            placeholder="Or paste image URL (https://... or /uploads/...)"
+            onChange={(e) => {
+              setUploadSuccess(false);
+              onImageUrlChange(e.target.value);
+            }}
+            placeholder="Or paste image URL (https://... or /api/media/file/...)"
           />
 
           {uploadErr ? (
             <p className="text-xs font-semibold text-red-600">{uploadErr}</p>
+          ) : null}
+          {uploadSuccess && imageUrl ? (
+            <p className="text-xs font-semibold text-emerald-700">
+              Photo uploaded and attached. Save/Publish the article to display it on the portal.
+            </p>
           ) : null}
 
           {libraryOpen ? (

@@ -135,7 +135,37 @@ async function run() {
   assert.equal(forbiddenPublish.status, 403);
   console.log("PASS: Server-side RBAC blocked Journalist from direct publishing");
 
-  // 5. News draft -> publish -> public SSR article verification
+  // 5. Upload image via /api/admin/media, publish news with uploaded photo, verify runtime serving
+  const png1x1 = Buffer.from(
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
+    "base64"
+  );
+  const uploadForm = new FormData();
+  uploadForm.append("file", new Blob([png1x1], { type: "image/png" }), "test-upload.png");
+  const uploadRes = await fetch(`${BASE_URL}/api/admin/media`, {
+    method: "POST",
+    headers: { Cookie: adminCookie },
+    body: uploadForm,
+  });
+  assert.equal(uploadRes.status, 201);
+  const uploadJson = (await uploadRes.json()) as { item: { url: string } };
+  assert.ok(uploadJson.item.url.startsWith("/api/media/file/"));
+
+  const imgFetch = await fetch(`${BASE_URL}${uploadJson.item.url}`);
+  assert.equal(imgFetch.status, 200);
+  const legacyRewritePath = uploadJson.item.url.replace("/api/media/file/", "/uploads/");
+  const legacyFetch = await fetch(`${BASE_URL}${legacyRewritePath}`);
+  assert.equal(legacyFetch.status, 200);
+
+  // Clean up test uploaded file
+  const fs = await import("node:fs/promises");
+  const pathMod = await import("node:path");
+  const uploadedName = uploadJson.item.url.split("/").pop() || "";
+  if (uploadedName) {
+    await fs.unlink(pathMod.join(process.cwd(), "public", "uploads", uploadedName)).catch(() => {});
+  }
+
+  // News draft -> publish -> public SSR article verification
   const createNewsRes = await fetch(`${BASE_URL}/api/admin/news`, {
     method: "POST",
     headers: { "Content-Type": "application/json", Cookie: adminCookie },
@@ -146,6 +176,7 @@ async function run() {
       },
       summary: { te: "పౌరులకు ఉచిత న్యాయ సహాయం", en: "Free legal aid update" },
       content: { te: "<p>పూర్తి వివరాలు.</p>", en: "<p>Full details.</p>" },
+      featuredImage: { url: uploadJson.item.url },
       categorySlug: "judiciary",
       status: "published",
     }),
@@ -156,7 +187,8 @@ async function run() {
   assert.equal(articlePage.status, 200);
   const articleHtml = await articlePage.text();
   assert.ok(articleHtml.includes("application/ld+json"));
-  console.log("PASS: News published & SSR article page verified with JSON-LD");
+  assert.ok(articleHtml.includes(uploadJson.item.url));
+  console.log("PASS: Uploaded image runtime serving, news publish & SSR article page verified");
 
   // 6. YouTube video add & SSR embed check
   const createVidRes = await fetch(`${BASE_URL}/api/admin/videos`, {
