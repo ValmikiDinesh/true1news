@@ -121,7 +121,7 @@ export async function DELETE(
   const video = await Video.findOneAndUpdate(
     { _id: id, isDeleted: false },
     { $set: { isDeleted: true, deletedAt: new Date(), isPublished: false } },
-    { new: true }
+    { returnDocument: "after" }
   );
   if (!video) {
     return NextResponse.json({ error: "Video not found" }, { status: 404 });

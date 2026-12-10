@@ -45,7 +45,7 @@ export async function PUT(request: Request) {
   const updated = await SiteSetting.findOneAndUpdate(
     { key: parsed.data.key },
     { $set: { value: parsed.data.value, updatedBy: auth.user.id } },
-    { upsert: true, new: true }
+    { upsert: true, returnDocument: "after" }
   );
 
   await recordAuditLog({

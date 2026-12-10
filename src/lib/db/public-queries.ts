@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { safeConnectDB } from "./mongoose";
 import { ensureSystemTaxonomy } from "./bootstrap";
 import "@/models"; // ensure all Mongoose models are registered
@@ -319,14 +320,14 @@ export async function getCategoryNews(params: {
   };
 }
 
-export async function getArticleBySlug(slug: string) {
+export const getArticleBySlug = cache(async (slug: string) => {
   const ready = await prepareReadDb();
   if (!ready) return null;
 
   const article = await NewsArticle.findOneAndUpdate(
     { slug, status: "published", isDeleted: false },
     { $inc: { views: 1 } },
-    { new: true }
+    { returnDocument: "after" }
   )
     .populate("category", "slug name")
     .populate("tags", "slug name")
@@ -348,7 +349,7 @@ export async function getArticleBySlug(slug: string) {
     article: serializeDoc<SerializedNewsItem>(article),
     related: serializeDoc<SerializedNewsItem[]>(related),
   };
-}
+});
 
 export async function searchAllContent(rawQuery: string) {
   const ready = await prepareReadDb();

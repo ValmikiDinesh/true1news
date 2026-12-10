@@ -67,7 +67,7 @@ export async function POST(request: Request) {
         addedBy: auth.user.id,
       },
     },
-    { upsert: true, new: true }
+    { upsert: true, returnDocument: "after" }
   );
 
   const syncResult = await fetchYouTubeChannelUploads(parsed.data.channelId, 20);

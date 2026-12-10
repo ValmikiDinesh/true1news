@@ -258,7 +258,7 @@ export async function DELETE(
         updatedBy: auth.user.id,
       },
     },
-    { new: true }
+    { returnDocument: "after" }
   );
 
   if (!updated) {

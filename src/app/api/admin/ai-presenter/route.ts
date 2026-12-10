@@ -200,7 +200,7 @@ export async function POST(request: Request) {
           reviewedBy: auth.user.id,
         },
       },
-      { new: true }
+      { returnDocument: "after" }
     );
     if (!job) {
       return NextResponse.json({ error: "Job not found" }, { status: 404 });

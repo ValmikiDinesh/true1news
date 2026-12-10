@@ -140,7 +140,7 @@ export async function POST(request: Request) {
       const tagDoc = await Tag.findOneAndUpdate(
         { slug: tSlug },
         { $setOnInsert: { slug: tSlug, name: { te: clean, en: clean } } },
-        { upsert: true, new: true }
+        { upsert: true, returnDocument: "after" }
       );
       tagIds.push(tagDoc._id);
     }
