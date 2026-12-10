@@ -1,6 +1,6 @@
 # TRUE1NEWS Editorial Policy
 
-**Tagline:** నిజం కోసం, న్యాయం కోసం | News. Truth. Justice.
+**Tagline:** నిజం, నమ్మకం | News. Truth.
 
 ## 1. Journalistic Independence & Verification
 

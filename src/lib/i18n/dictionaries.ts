@@ -3,8 +3,8 @@ import type { Locale } from "@/types";
 export const UI_TEXT = {
   te: {
     brandName: "TRUE1NEWS",
-    tagline: "నిజం కోసం, న్యాయం కోసం",
-    secondaryTagline: "News. Truth. Justice.",
+    tagline: "నిజం, నమ్మకం",
+    secondaryTagline: "News. Truth.",
     breaking: "బ్రేకింగ్ న్యూస్",
     home: "హోమ్",
     latestNews: "తాజా వార్తలు",
@@ -73,8 +73,8 @@ export const UI_TEXT = {
   },
   en: {
     brandName: "TRUE1NEWS",
-    tagline: "నిజం కోసం, న్యాయం కోసం",
-    secondaryTagline: "News. Truth. Justice.",
+    tagline: "నిజం, నమ్మకం",
+    secondaryTagline: "News. Truth.",
     breaking: "BREAKING NEWS",
     home: "Home",
     latestNews: "Latest News",

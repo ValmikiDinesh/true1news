@@ -1,4 +1,4 @@
-# TRUE1NEWS — నిజం కోసం, న్యాయం కోసం (News. Truth. Justice.)
+# TRUE1NEWS — నిజం, నమ్మకం (News. Truth.)
 
 TRUE1NEWS is a production-ready, Telugu-first bilingual (`te` / `en`) digital news, Indian Constitution education, legal awareness, and video journalism platform built with Next.js App Router, TypeScript, Tailwind CSS, and MongoDB Atlas / Mongoose ODM.
 

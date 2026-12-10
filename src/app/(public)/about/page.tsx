@@ -6,7 +6,7 @@ export async function generateMetadata() {
   const locale = await getServerLocale();
   return buildPageMetadata({
     title: locale === "te" ? "మా గురించి" : "About Us",
-    description: "TRUE1NEWS — News. Truth. Justice. Telugu & English news and legal literacy platform.",
+    description: "TRUE1NEWS — News. Truth. Telugu & English news and legal literacy platform.",
     path: "/about",
     locale,
   });
@@ -21,8 +21,8 @@ export default async function AboutPage() {
       titleEn="About TRUE1NEWS"
       sections={[
         {
-          headingTe: "మా లక్ష్యం — నిజం కోసం, న్యాయం కోసం",
-          headingEn: "Our Mission — News. Truth. Justice.",
+          headingTe: "మా లక్ష్యం — నిజం, నమ్మకం",
+          headingEn: "Our Mission — News. Truth.",
           bodyTe:
             "TRUE1NEWS అనేది తెలుగు మరియు ఆంగ్ల భాషల్లో విశ్వసనీయమైన వార్తలను, భారత రాజ్యాంగం మరియు పౌర హక్కులపై సరళమైన న్యాయ అవగాహనను అందించే స్వతంత్ర డిజిటల్ వేదిక.",
           bodyEn:

@@ -28,8 +28,8 @@ export async function generateMetadata() {
   return buildPageMetadata({
     title:
       locale === "te"
-        ? "TRUE1NEWS — నిజం కోసం, న్యాయం కోసం"
-        : "TRUE1NEWS — News. Truth. Justice.",
+        ? "TRUE1NEWS — నిజం, నమ్మకం"
+        : "TRUE1NEWS — News. Truth.",
     description: t.footerDescription,
     path: "/",
     locale,

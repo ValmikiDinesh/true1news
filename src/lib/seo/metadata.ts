@@ -59,10 +59,10 @@ export function buildOrganizationJsonLd() {
     "@context": "https://schema.org",
     "@type": "NewsMediaOrganization",
     name: "TRUE1NEWS",
-    alternateName: "నిజం కోసం, న్యాయం కోసం",
+    alternateName: "నిజం, నమ్మకం",
     url: baseUrl,
     logo: `${baseUrl}/images/true1news-logo.png`,
-    slogan: "News. Truth. Justice.",
+    slogan: "News. Truth.",
     publishingPrinciples: `${baseUrl}/editorial-policy`,
     correctionsPolicy: `${baseUrl}/corrections-policy`,
   };

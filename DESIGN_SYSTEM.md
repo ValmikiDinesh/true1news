@@ -3,8 +3,8 @@
 ## Brand Identity
 
 - **Brand**: TRUE1NEWS
-- **Telugu Tagline**: నిజం కోసం, న్యాయం కోసం
-- **English Tagline**: News. Truth. Justice.
+- **Telugu Tagline**: నిజం, నమ్మకం
+- **English Tagline**: News. Truth.
 - **Voice**: Authoritative, credible Telugu-first civic journalism and constitutional literacy.
 
 ## Color Palette

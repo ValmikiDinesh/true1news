@@ -21,7 +21,7 @@ const notoSansTelugu = Noto_Sans_Telugu({
 export const metadata: Metadata = {
   metadataBase: new URL(getAppUrl()),
   title: {
-    default: "TRUE1NEWS | నిజం కోసం, న్యాయం కోసం — News. Truth. Justice.",
+    default: "TRUE1NEWS | నిజం, నమ్మకం — News. Truth.",
     template: "%s | TRUE1NEWS",
   },
   description:
