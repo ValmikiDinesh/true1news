@@ -41,6 +41,19 @@ function serializeDoc<T>(doc: unknown): T {
   return JSON.parse(JSON.stringify(doc)) as T;
 }
 
+function getSlugCandidates(rawSlug: string): string[] {
+  const candidates = new Set<string>();
+  const trimmed = rawSlug.trim();
+  if (trimmed) candidates.add(trimmed);
+  try {
+    const decoded = decodeURIComponent(trimmed);
+    if (decoded) candidates.add(decoded);
+  } catch {
+    // ignore malformed percent encoding
+  }
+  return Array.from(candidates);
+}
+
 export interface SerializedNewsItem {
   _id: string;
   slug: string;
@@ -324,8 +337,9 @@ export const getArticleBySlug = cache(async (slug: string) => {
   const ready = await prepareReadDb();
   if (!ready) return null;
 
+  const slugCandidates = getSlugCandidates(slug);
   const article = await NewsArticle.findOneAndUpdate(
-    { slug, status: "published", isDeleted: false },
+    { slug: { $in: slugCandidates }, status: "published", isDeleted: false },
     { $inc: { views: 1 } },
     { returnDocument: "after" }
   )
@@ -475,7 +489,7 @@ export async function getVideoBySlug(slug: string) {
   const ready = await prepareReadDb();
   if (!ready) return null;
   const video = await Video.findOne({
-    slug,
+    slug: { $in: getSlugCandidates(slug) },
     isPublished: true,
     isDeleted: false,
   }).lean();
@@ -524,7 +538,7 @@ export async function getConstitutionArticleBySlug(slug: string) {
   if (!ready) return null;
 
   const article = await ConstitutionArticle.findOne({
-    slug,
+    slug: { $in: getSlugCandidates(slug) },
     status: "published",
     isDeleted: false,
   })
@@ -578,7 +592,7 @@ export async function getLegalArticleBySlug(slug: string) {
   if (!ready) return null;
 
   const article = await LegalArticle.findOne({
-    slug,
+    slug: { $in: getSlugCandidates(slug) },
     status: "published",
     isDeleted: false,
   })

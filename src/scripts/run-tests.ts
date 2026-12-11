@@ -10,6 +10,7 @@ import { validateImageUpload } from "@/lib/integrations/cloudinary";
 import { sanitizeRichText, isSafeHttpUrl } from "@/lib/security/sanitize";
 import { buildNewsArticleJsonLd, buildVideoObjectJsonLd } from "@/lib/seo/metadata";
 import { pickLocalized } from "@/lib/i18n/dictionaries";
+import { slugify } from "@/lib/utils";
 import {
   User,
   Role,
@@ -176,6 +177,11 @@ async function run() {
     assert.ok(teMatch);
     assert.equal(pickLocalized(teMatch.title, "te"), created.title.te);
     assert.equal(pickLocalized(teMatch.title, "en"), created.title.en);
+
+    // Telugu slugify preserves vowel signs/combining marks (\p{M})
+    const teSlug = slugify("నైట్ కోర్టులు వద్దని న్యాయవాదుల ఆందోళన");
+    assert.equal(teSlug.includes("నైట్"), true);
+    assert.equal(teSlug.includes("కోర్టులు"), true);
   });
 
   await test("6. Constitution Article provision statuses, version history & amendments", async () => {
